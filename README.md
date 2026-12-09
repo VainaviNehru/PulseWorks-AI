@@ -87,6 +87,19 @@ VITE_API_URL=http://localhost:5000/api
 
 > Never commit `.env` files. Both are listed in `.gitignore`.
 
+## Separate Frontend and Backend Deployment
+
+This project uses MongoDB Atlas for the database and Render for both the backend web service and frontend static site. The root [render.yaml](./render.yaml) configures both Render services.
+
+1. **Create the Atlas database.** Create a MongoDB Atlas cluster and database user, then copy the application's connection string (`MONGO_URI`). In Atlas Network Access, allow connections from your Render backend.
+2. **Push the project to GitHub.** Render deploys these services from the repository.
+3. **Create a Blueprint in Render.** Choose **New > Blueprint**, select this repository, and provide `MONGO_URI` when prompted. Render creates the backend, generates `JWT_SECRET`, builds the frontend, and supplies the backend URL to the frontend build as `VITE_API_URL`.
+4. **Allow the frontend in backend CORS.** Once both services are deployed, copy the frontend's `onrender.com` URL. In the backend service's Render dashboard, add `FRONTEND_URL` with that exact URL (no trailing slash), then save and redeploy/restart the backend.
+
+The frontend is a static site with SPA routing enabled. Render provides `VITE_API_URL` at build time; the client adds `/api` to the backend origin. The local frontend continues to use `http://localhost:5000/api` when the variable is unset in development.
+
+Add `GEMINI_API_KEY` for AI features and `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` for cloud uploads.
+
 ---
 
 ## Project Structure

@@ -58,8 +58,13 @@ export default function Register() {
                         <div className="input-wrapper">
                             <Lock size={18} />
                             <input type="password" placeholder="Create a strong password" value={form.password}
-                                onChange={(e) => setForm({ ...form, password: e.target.value })} required />
+                                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                                minLength={8} required
+                                title="Use at least 8 characters, including uppercase and lowercase letters, a number, and a special character." />
                         </div>
+                        <p className="auth-hint">
+                            Use at least 8 characters with uppercase and lowercase letters, a number, and a special character.
+                        </p>
                         <button className="primary-button" disabled={loading}>
                             {loading ? 'Creating account...' : 'Create Account'}
                             {!loading && <ArrowRight size={18} />}
